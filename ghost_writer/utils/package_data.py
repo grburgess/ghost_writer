@@ -1,8 +1,7 @@
-import os
 from pathlib import Path
 from shutil import copyfile
 
-import pkg_resources
+from importlib import resources
 
 
 def get_path_of_data_dir() -> Path:
@@ -12,9 +11,9 @@ def get_path_of_data_dir() -> Path:
     :returns:
 
     """
-    file_path: str = pkg_resources.resource_filename("ghost_writer", "data")
+    file_path: Path = resources.files("ghost_writer").joinpath("data")
 
-    return Path(file_path)
+    return file_path.resolve()
 
 
 def get_path_of_data_file(data_file: str) -> Path:
